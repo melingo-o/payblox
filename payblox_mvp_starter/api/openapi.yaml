@@ -1,0 +1,93 @@
+openapi: 3.0.3
+info:
+  title: Payblox MVP API
+  version: 0.1.0
+paths:
+  /health:
+    get:
+      summary: Health check
+      responses:
+        '200':
+          description: ok
+  /payments/create-checkout:
+    post:
+      summary: Create hosted checkout (instant via PG)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                amount: { type: integer }
+                currency: { type: string, example: KRW }
+                merchantId: { type: string }
+              required: [amount, merchantId]
+      responses:
+        '200':
+          description: checkout link
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  checkoutUrl: { type: string }
+                  paymentId: { type: string }
+  /webhook:
+    post:
+      summary: PG webhook endpoint (raw body + HMAC)
+      responses:
+        '200':
+          description: ok
+  /credits/balance:
+    get:
+      summary: Get credit balance
+      parameters:
+        - in: query
+          name: merchantId
+          schema: { type: string }
+          required: true
+      responses:
+        '200':
+          description: balance
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  merchantId: { type: string }
+                  balance: { type: integer }
+  /credits/use:
+    post:
+      summary: Use credits for add-on services
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                merchantId: { type: string }
+                amount: { type: integer }
+                reason: { type: string }
+                ref: { type: object }
+              required: [merchantId, amount]
+      responses:
+        '200':
+          description: used
+  /settlements/request:
+    post:
+      summary: Request instant settlement (PG or internal model)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                merchantId: { type: string }
+                amount: { type: integer }
+              required: [merchantId, amount]
+      responses:
+        '200':
+          description: requested

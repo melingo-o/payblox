@@ -1,0 +1,19 @@
+{
+  "name": "payblox-backend",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "node --watch src/index.js",
+    "start": "node src/index.js",
+    "lint": "echo \"(add linter)\"",
+    "test": "echo \"(add tests)\"",
+    "build": "echo \"(nothing to build for now)\""
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.19.2",
+    "pg": "^8.12.0"
+  }
+}
